@@ -1,25 +1,32 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "arch2",
 	"version": "${version}",
-	"name": "Example Mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "The Architect's Trials",
+	"description": "lalalala",
 	"authors": [
-		"Me!"
+		"razzie",
+		"doopter",
+		"Ruby_Duby",
+		"Zombieeez"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/modid/icon.png",
+	"icon": "assets/arch2/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.ExampleMod"
+			"com.architect.ArchTrials"
 		],
 		"client": [
-			"com.example.client.ExampleModClient"
+			"com.architect.client.ArchTrialsClient",
+			"com.architect.client.keymapping.KeyMappings"
+		],
+		"fabric-datagen": [
+			"com.architect.datagen.DataGen"
 		]
 	},
 	"mixins": [
@@ -33,6 +40,7 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
 		"java": ">=25",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"cascade": "*"
 	}
 }

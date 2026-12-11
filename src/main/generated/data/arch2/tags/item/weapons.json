@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "arch2:w_energy",
+    "arch2:w_entropy",
+    "arch2:w_space",
+    "arch2:w_time"
+  ]
+}
