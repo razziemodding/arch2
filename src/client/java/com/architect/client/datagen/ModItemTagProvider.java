@@ -1,4 +1,4 @@
-package com.architect.datagen;
+package com.architect.client.datagen;
 
 import com.architect.ArchTrials;
 import com.architect.item.ModItems;
