@@ -1,7 +1,8 @@
 package com.architect.client.keymapping;
 
 import com.architect.ArchTrials;
-import com.architect.datagen.ModItemTagProvider;
+import com.architect.client.datagen.ModItemTagProvider;
+import com.architect.entity.attribute.ModAttachments;
 import com.architect.item.ModItems;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -37,35 +38,55 @@ public class KeyMappings implements ClientModInitializer {
     public void onInitializeClient() {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (this.abilityUse.consumeClick() && client.player.getActiveItem().is(ModItemTagProvider.WEAPONS)) {
-                Item useItem = client.player.getActiveItem().getItem();
+            if (client.player != null && client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_BASIC) > 0) { //check if basic on cooldown
+                client.player.setAttached(ModAttachments.COOLDOWN_BASIC, client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_BASIC) - 1); //lower cd
+            }
+            if (client.player != null && client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_ULT) > 0) { //check ult cd
+                client.player.setAttached(ModAttachments.COOLDOWN_ULT, client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_ULT) - 1); //lower if on cd
+            }
 
-                if (useItem == ModItems.WEAPON_ENERGY) {
-                    client.player.sendSystemMessage(Component.literal("energy ability"));
-                } else if (useItem == ModItems.WEAPON_ENTROPY) {
-                    client.player.sendSystemMessage(Component.literal("entropy ability"));
-                } else if (useItem == ModItems.WEAPON_SPACE) {
-                    client.player.sendSystemMessage(Component.literal("space ability"));
-                } else if (useItem == ModItems.WEAPON_TIME) {
-                    client.player.sendSystemMessage(Component.literal("time ability"));
-                }
-            } else if (this.ultUse.consumeClick() && client.player.getActiveItem().is(ModItemTagProvider.WEAPONS)) {
-                Item useItem = client.player.getActiveItem().getItem();
+            KeyMapping keyUsed = null;
 
-                if (useItem == ModItems.WEAPON_ENERGY) {
-                    client.player.sendSystemMessage(Component.literal("energy ult"));
-                } else if (useItem == ModItems.WEAPON_ENTROPY) {
-                    client.player.sendSystemMessage(Component.literal("entropy ult"));
-                } else if (useItem == ModItems.WEAPON_SPACE) {
-                    client.player.sendSystemMessage(Component.literal("space ult"));
-                } else if (useItem == ModItems.WEAPON_TIME) {
-                    client.player.sendSystemMessage(Component.literal("time ult"));
+            if (client.player != null && client.player.getActiveItem().is(ModItemTagProvider.WEAPONS)) { //player exist & holding an arch wep?
+                if (this.ultUse.consumeClick() && client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_ULT) == 0) //used ult and not on cd?
+                    keyUsed = ultUse;
+                else if (this.ultUse.consumeClick() && client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_ULT) > 0) //on cd?
+                    client.player.sendSystemMessage(Component.literal("ult on cd: " + client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_ULT)));
+
+                if (this.abilityUse.consumeClick() && client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_BASIC) == 0) //used basic and no cd?
+                    keyUsed = abilityUse;
+                else if (this.abilityUse.consumeClick() && client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_BASIC) > 0) //on cd?
+                    client.player.sendSystemMessage(Component.literal("basic on cd: " + client.player.getAttachedOrCreate(ModAttachments.COOLDOWN_BASIC)));
+            }
+            if (keyUsed != null) { //ability successfully used?
+                Item useItem = client.player.getActiveItem().getItem(); //get wep
+
+                if (keyUsed.equals(ultUse)) { //ult used
+                    if (useItem == ModItems.WEAPON_ENERGY) {
+                        client.player.sendSystemMessage(Component.literal("energy ult"));
+                    } else if (useItem == ModItems.WEAPON_ENTROPY) {
+                        client.player.sendSystemMessage(Component.literal("entropy ult"));
+                    } else if (useItem == ModItems.WEAPON_SPACE) {
+                        client.player.sendSystemMessage(Component.literal("space ult"));
+                    } else if (useItem == ModItems.WEAPON_TIME) {
+                        client.player.sendSystemMessage(Component.literal("time ult"));
+                    }
+
+                    client.player.setAttached(ModAttachments.COOLDOWN_ULT, ArchTrials.ULT_CD); //set ult cd
+                } else if (keyUsed.equals(abilityUse)) { //basic used
+                    if (useItem == ModItems.WEAPON_ENERGY) {
+                        client.player.sendSystemMessage(Component.literal("energy ability"));
+                    } else if (useItem == ModItems.WEAPON_ENTROPY) {
+                        client.player.sendSystemMessage(Component.literal("entropy ability"));
+                    } else if (useItem == ModItems.WEAPON_SPACE) {
+                        client.player.sendSystemMessage(Component.literal("space ability"));
+                    } else if (useItem == ModItems.WEAPON_TIME) {
+                        client.player.sendSystemMessage(Component.literal("time ability"));
+                    }
+
+                    client.player.setAttached(ModAttachments.COOLDOWN_BASIC, ArchTrials.BASIC_CD); //set basic cd
                 }
             }
         });
-    }
-
-    public static void registerKeys() {
-        ArchTrials.LOGGER.info("The Architect gives you flexibility.");
     }
 }
