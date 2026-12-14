@@ -1,5 +1,10 @@
 {
   "key.category.arch2.arch2_keys": "Ability Keybinds",
   "key.ability_use": "Primary Ability",
-  "key.ult_use": "Ultimate Ability"
+  "key.ult_use": "Ultimate Ability",
+
+  "item.arch2.w_energy": "Sword of Energy",
+  "item.arch2.w_entropy": "Spear of Entropy",
+  "item.arch2.w_space": "Staff of Space",
+  "item.arch2.w_time": "Trident of Time"
 }
