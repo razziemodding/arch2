@@ -2,12 +2,14 @@ package com.architect.client.keymapping;
 
 import com.architect.ArchTrials;
 import com.architect.client.datagen.ModItemTagProvider;
-import com.architect.entity.attribute.ModAttachments;
+import com.architect.attribute.ModAttachments;
+import com.architect.event.TimeBasicServerboundPayload;
 import com.architect.item.ModItems;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -82,6 +84,8 @@ public class KeyMappings implements ClientModInitializer {
                         client.player.sendSystemMessage(Component.literal("space ability"));
                     } else if (useItem == ModItems.WEAPON_TIME) {
                         client.player.sendSystemMessage(Component.literal("time ability"));
+                        TimeBasicServerboundPayload payload = new TimeBasicServerboundPayload(client.player.getId());
+                        ClientPlayNetworking.send(payload);
                     }
 
                     client.player.setAttached(ModAttachments.COOLDOWN_BASIC, ArchTrials.BASIC_CD); //set basic cd
