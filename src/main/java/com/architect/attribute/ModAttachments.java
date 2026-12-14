@@ -1,4 +1,4 @@
-package com.architect.entity.attribute;
+package com.architect.attribute;
 
 import com.architect.ArchTrials;
 import com.mojang.serialization.Codec;
